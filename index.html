@@ -130,6 +130,26 @@ tr:last-child td{border-bottom:0}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 @media(max-width:760px){.adm{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}.side .brand{display:none}.pdp,.two{grid-template-columns:1fr}.main{padding-left:max(16px,env(safe-area-inset-left,0px))}.demobar small{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.off{background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.sws{display:flex;gap:5px;align-items:center;margin-top:6px}.sw{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:inline-block}.sws small{color:var(--mute);font-size:11px}
+.sws.big{gap:10px;margin:6px 0 14px}.swb{width:34px;height:34px;border-radius:50%;background:var(--c);border:2px solid var(--line);box-shadow:inset 0 0 0 3px var(--surface);padding:0}.swb[aria-pressed=true]{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.hlrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hlrow span{background:var(--chip);border-radius:8px;padding:6px 10px;font-weight:600;font-size:13px}.hlrow small{display:block;color:var(--mute);font-weight:400;font-size:11px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.tags a{cursor:pointer;color:var(--mute);font-size:13px}.tags a:hover{color:var(--accent)}
+.assure{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;color:var(--mute);font-size:13px}.assure span::before{content:"✓ ";color:var(--good)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;margin-top:10px}.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 14px;font-weight:600;color:var(--mute);white-space:nowrap}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.tabp{padding-block:22px;min-height:160px}.tabp h4{margin:0 0 8px;font-size:15px}.tabp p{max-width:70ch;color:var(--mute)}
+.rte{line-height:1.6;max-width:70ch}.rte ul,.rte ol{padding-left:20px}.rte h4{margin:12px 0 4px}
+.rte.ed{border:1px solid var(--line);border-radius:0 0 8px 8px;padding:12px;min-height:130px;background:var(--surface);max-width:none}
+.rtb{display:flex;gap:4px;flex-wrap:wrap;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:6px;background:var(--chip);margin-top:8px}.rtb button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:4px 10px;font-size:13px}
+.kvt{border-collapse:collapse;width:100%}.kvt th{text-align:left;color:var(--mute);font-weight:500;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);width:42%}.kvt td{padding:8px 0;border-bottom:1px solid var(--line);font-weight:600}
+.rb{display:grid;grid-template-columns:30px 1fr 24px;gap:8px;align-items:center;font-size:13px;margin-top:4px}.rb i{height:7px;border-radius:99px;background:var(--chip);overflow:hidden;display:block}.rb b{display:block;height:100%;background:var(--warn)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;border:1px solid transparent}.chip button{border:0;background:none;font-size:15px;line-height:1;padding:0 0 0 2px;color:var(--mute)}
+.chip.pick{cursor:pointer;border-color:var(--line);background:var(--surface);padding:6px 12px;font-size:13px}.chip.pick[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.tagsug{cursor:pointer;margin-right:8px;text-decoration:underline}
+.edg{display:grid;gap:14px;max-width:760px;margin-top:12px}.edg h3{margin-bottom:8px}.hint{color:var(--mute);font-size:12.5px}
+.kvr{margin-bottom:8px;flex-wrap:nowrap}.kvr input[type=text]{flex:1;min-width:0}
+.rpk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.rtr{height:8px;border-radius:99px;background:var(--chip);overflow:hidden}.rtr i{display:block;height:100%;background:var(--accent);border-radius:99px}
 </style>
 
 <div class="demobar"><div class="wrap">
@@ -144,16 +164,45 @@ tr:last-child td{border-bottom:0}
 <script>
 const $=s=>document.querySelector(s);
 const money=n=>'$'+Number(n).toFixed(2);
-const KEY='drc-demo-v3';
+const KEY='fs-demo-v4';
 const CUSTS=[['Aarav Mehta','Mumbai'],['Sophie Laurent','Lyon'],['Daniel Brooks','Austin'],['Priya Nair','Bengaluru'],['Liam Walker','London'],['Emma Schmidt','Berlin'],['Rohan Shah','Surat'],['Olivia Martin','Toronto'],['Noah Davis','Sydney'],['Meera Patel','Ahmedabad'],['Lucas Rossi','Milan'],['Hana Kim','Seoul']];
-const PRICES=[['Classic Cotton Tee',24],['Slim Fit Denim Jeans',59],['Linen Summer Dress',89],['Hooded Sweatshirt',69],['Striped Oxford Shirt',49],['Organic Polo Tee',34],['Wide Leg Denim',64],['Wrap Midi Dress',96],['Zip Fleece Hoodie',74],['Everyday Crew Tee',19],['Linen Button Shirt',57],['Bomber Jacket',98],['Chino Shorts',39],['Pleated Midi Skirt',52],['Cropped Denim Jacket',84],['Fleece Zip Hoodie',72],['Kids Star Print Tee',16],['Kids Denim Jeans',34],['Kids Hooded Sweatshirt',38],['Kids Polka Dot Dress',36],['Kids Jogger Shorts',22],['Kids Rain Jacket',48],['Kids Check Shirt',29]];
+const PRICES=[['Classic Cotton Tee',24],['Slim Fit Denim Jeans',59],['Linen Summer Dress',89],['Hooded Sweatshirt',69],['Striped Oxford Shirt',49],['Organic Polo Tee',34],['Wide Leg Denim',64],['Wrap Midi Dress',96],['Zip Fleece Hoodie',74],['Everyday Crew Tee',19],['Linen Button Shirt',57],['Bomber Jacket',98],['Chino Shorts',39],['Pleated Midi Skirt',52],['Cropped Denim Jacket',84],['Fleece Zip Hoodie',72],['Kids Star Print Tee',16],['Kids Denim Jeans',34],['Kids Hooded Sweatshirt',38],['Kids Polka Dot Dress',36],['Kids Jogger Shorts',22],['Kids Rain Jacket',48],['Kids Check Shirt',29],['Beige Mirror Work Kurta Set with Dupatta for Men',129]];
 const ORDN=150;
+const hx=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+const tone=(h,a)=>'#'+hx(h).map(v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a))).toString(16).padStart(2,'0')).join('');
+const COLS=[['Navy Blue','#1f3a6b'],['Black','#262626'],['White','#f1efe9'],['Olive Green','#4a5d3c'],['Maroon','#7a2230'],['Beige','#d8c8a8'],['Teal','#2f6f66'],['Mustard','#c8923a'],['Grey','#8a8d93'],['Rose Pink','#d98ca0'],['Sky Blue','#6fa3d1'],['Charcoal','#3a3d44']];
+const near=h=>{const a=hx(h);return COLS.map(c=>[c,hx(c[1]).reduce((s,v,i)=>s+(v-a[i])**2,0)]).sort((x,y)=>x[1]-y[1])[0][0][0]};
+const TY3={'T-Shirts':'TSH',Shirts:'SHT',Jeans:'JNS',Pants:'PNT',Shorts:'SHO',Skirts:'SKT',Dresses:'DRS',Hoodies:'HOD',Jackets:'JKT','Kurta Sets':'KRT'};
+const FAB={'T-Shirts':'100% combed cotton jersey',Shirts:'Cotton poplin weave',Jeans:'98% cotton, 2% elastane stretch denim',Pants:'Cotton twill',Shorts:'Cotton twill',Skirts:'Viscose crepe',Dresses:'Breathable linen blend',Hoodies:'Brushed fleece (80% cotton, 20% polyester)',Jackets:'Poly-cotton shell with soft lining','Kurta Sets':'Japanese fabric'};
+const TAGS={'T-Shirts':['Round Neck','Cotton','Casual'],Shirts:['Collared','Button-Down','Cotton'],Jeans:['Denim','Stretch','Casual'],Pants:['Chinos','Regular Fit'],Shorts:['Casual','Cotton'],Skirts:['Midi','Pleated'],Dresses:['Midi','Summer'],Hoodies:['Fleece','Casual'],Jackets:['Outerwear','Zip-Up'],'Kurta Sets':['Ethnic Wear','Festive']};
+const TOPM={S:[38,27,17],M:[40,28,17.5],L:[42,29,18],XL:[44,30,18.5]},TOPW={XS:[32,24,14],S:[34,25,14.5],M:[36,26,15],L:[38,27,15.5]},TOPK={'4Y':[24,16,11],'6Y':[25.5,18,12],'8Y':[27,20,13],'10Y':[28.5,22,14]},DRSW={XS:[32,25,35],S:[34,27,37],M:[36,29,39],L:[38,31,41]};
+function sizeTpl(p){const T=p.type,k=p.dept==='kids';
+ if(['Jeans','Pants','Shorts'].includes(T)){const ins=T==='Shorts'?(k?7:9):(k?24:32);return{head:['Size','Waist (in)','Hip (in)','Inseam (in)'],rows:p.sizes.map(s=>/^\d+$/.test(s)?[s,s,+s+4,ins]:[s,'-','-',ins])}}
+ if(['Dresses','Skirts'].includes(T)&&!k)return{head:['Size','Bust (in)','Waist (in)','Hip (in)'],rows:p.sizes.map(s=>[s,...(DRSW[s]||['-','-','-'])])};
+ const L=k?TOPK:(p.dept==='women'?TOPW:TOPM);return{head:['Size','Chest (in)','Length (in)','Shoulder (in)'],rows:p.sizes.map(s=>[s,...(L[s]||['-','-','-'])])}}
+const SHIP='Free standard shipping on orders over $75. Standard delivery takes 3-5 business days and express delivery 1-2 business days. Orders are packed and dispatched within 24 hours, and you receive a tracking link by email.';
+const RET='7-day return and refund policy. You can return unused, unwashed items with tags and original packaging within 7 days of delivery. Once we receive and inspect the item, the refund goes back to your original payment method within 5-7 business days. Sale items and innerwear are not returnable.';
+function defs(p){p.tags=p.tags||[];const T=p.type,cn=near(p.ink);
+ if(!p.colors){const o=COLS.filter(c=>c[0]!==cn),k=(p.id*3)%o.length;p.colors=[[cn,p.ink],o[k],o[(k+5)%o.length]].map((c,i)=>({n:c[0],h:c[1],s:c[0].replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()}))}
+ if(!p.sku)p.sku='FS-'+(TY3[T]||'PRD')+'-'+String(p.id).padStart(3,'0');
+ if(!p.tags.length)p.tags=[cn,...(TAGS[T]||[]),p.style==='polo'?'Polo Neck':'',p.dept==='kids'?'Kids':''].filter(Boolean).map(t=>p.style==='polo'&&t==='Round Neck'?'Polo Neck':t).filter((t,i,a)=>a.indexOf(t)===i);
+ if(!p.desc)p.desc='<p>'+p.title+' is made for everyday comfort with a clean, modern finish. Easy to style and easy to care for.</p><ul><li>'+(FAB[T]||'Soft, durable fabric')+'</li><li>'+(p.fit==='wide'?'Relaxed wide-leg fit':'Regular fit with a true-to-size cut')+'</li><li>Machine wash cold, tumble dry low</li></ul>';
+ if(!p.fabric)p.fabric=[['Fabric',FAB[T]||'Cotton blend'],['Color',cn],['Fit',p.fit==='wide'?'Relaxed':'Regular'],['Care','Machine wash cold']];
+ if(!p.hl)p.hl=[['Pattern',({stripe:'Striped',check:'Checked',dots:'Polka Dot',denim:'Washed'})[p.pat]||'Solid'],['Material',/Cotton|cotton/.test(FAB[T]||'')?'Cotton':'Blend'],['Occasion','Casual'],['Fit',p.fit==='wide'?'Relaxed':'Regular']];
+ if(!p.chart)p.chart=sizeTpl(p);
+ if(!p.ship)p.ship=SHIP;if(!p.ret)p.ret=RET;
+ if(!p.mfg)p.mfg=['Fashion Store Apparel Pvt. Ltd.','India','Plot 14, Textile Park, Surat, Gujarat 395002, India'];
+ return p}
+const RV=[['Fits perfectly and the fabric feels premium.',5],['Great quality for the price. Fast delivery.',4],['Second one I have bought. Colour matches the photos.',5],['Soft, comfortable and holds its shape after washing.',5],['Good value. Stitching is neat and clean.',4],['True to size. I would order again.',5],['Looks even better in person.',5],['Nice material, slightly longer than expected.',4],['Perfect for daily wear. Highly recommend.',5],['Delivery was quick and packaging was neat.',4]];
+const RN=['Priya N.','Daniel B.','Sophie L.','Aarav M.','Meera P.','Liam W.','Hana K.','Rohan S.','Emma S.','Noah D.','Olivia M.','Lucas R.'];
+function genReviews(ps){const out=[];let id=1;ps.forEach(p=>{const n=3+p.id%3;for(let i=0;i<n;i++){const r=RV[(p.id*3+i*2)%RV.length];out.push({id:id++,pid:p.id,name:RN[(p.id+i*5)%RN.length],rating:r[1],text:r[0],date:new Date(Date.now()-((p.id*4+i*9)%58+1)*864e5).toISOString().slice(0,10),status:'approved'})}});return out}
+
 function genOrders(){let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;const out=[];
  for(let i=0;i<ORDN;i++){const daysAgo=59-Math.floor(i*60/ORDN);const d=new Date(Date.now()-daysAgo*864e5);const it=PRICES[Math.floor(rnd()*PRICES.length)],q=1+Math.floor(rnd()*3),c=CUSTS[Math.floor(rnd()*CUSTS.length)][0];
   const total=it[1]*q+(it[1]*q>=75?0:6);const old=daysAgo>2;out.push({id:1001+i,date:d.toISOString().slice(0,10),cust:c,items:it[0]+' × '+q,total,h:Math.floor(8+rnd()*15),pay:i===ORDN-1?'Pending':'Paid',ful:i===ORDN-1?'Unfulfilled':(old||rnd()>.55?'Fulfilled':'Unfulfilled')})}
  return out}
 const P=(id,title,dept,type,price,compare,stock,sizes,ink,tag,x)=>({id,title,dept,type,price,compare,stock,sizes,ink,color:({men:'#e8e6e1',women:'#f0e6e0',kids:'#f5eddb'})[dept],status:'active',tag,...(x||{})});
-const seed=()=>({
+const seed0=()=>({
  settings:{accent:'#0f5c5c',announcement:'Free shipping on orders over $75 · Use code WELCOME10',heroTitle:'Everyday style, made to last',heroSub:'New-season tees, denim, dresses and hoodies for men, women and kids. Easy returns on every order.',cartType:'drawer'},
  products:[
   P(1,'Classic Cotton Tee','men','T-Shirts',24,0,75,['S','M','L','XL'],'#2f6f66','New',{print:'logo'}),
@@ -179,12 +228,14 @@ const seed=()=>({
   P(21,'Kids Polka Dot Dress','kids','Dresses',36,0,24,['4Y','6Y','8Y'],'#e0707f','New',{pat:'dots'}),
   P(22,'Kids Jogger Shorts','kids','Shorts',22,0,52,['4Y','6Y','8Y','10Y'],'#4a90a4',''),
   P(23,'Kids Rain Jacket','kids','Jackets',48,0,17,['4Y','6Y','8Y'],'#e8b923','New'),
-  P(24,'Kids Check Shirt','kids','Shirts',29,0,33,['4Y','6Y','8Y','10Y'],'#5b8bc0','',{pat:'check'})],
+  P(24,'Kids Check Shirt','kids','Shirts',29,0,33,['4Y','6Y','8Y','10Y'],'#5b8bc0','',{pat:'check'}),
+  P(25,'Beige Mirror Work Kurta Set with Dupatta for Men','men','Kurta Sets',129,169,14,['S','M','L','XL'],'#d8c8a8','New',{colors:[{n:'Beige',h:'#d8c8a8',s:'BEI'},{n:'Maroon',h:'#7a2230',s:'MAR'},{n:'Navy Blue',h:'#1f3a6b',s:'NAV'}],tags:['Beige','Mirror Work','Ethnic Wear','Festive','Kurta Set'],fabric:[['Kurta Color','Beige'],['Dupatta Color','Beige'],['Bottom Color','Beige'],['Kurta Fabric','Japanese Fabric']],hl:[['Pattern','Solid'],['Material','Synthetic']],desc:'<p><b>Beige Mirror Work Kurta Set with Dupatta for Men</b></p><p>A festive three-piece set with delicate mirror work on the yoke, a matching dupatta and comfortable straight-fit bottoms.</p><ul><li>Mandarin collar with front placket</li><li>Mirror work detailing on the yoke</li><li>Includes kurta, dupatta and bottoms</li></ul>'})],
  customers:CUSTS.map((c,i)=>({id:i+1,name:c[0],email:c[0].split(' ')[0].toLowerCase()+'@example.com',city:c[1]})),
  orders:genOrders(),
- discounts:[{code:'WELCOME10',pct:10,active:true,used:14},{code:'FESTIVE20',pct:20,active:false,used:0}],
- nextOrder:1000+ORDN+1,nextProduct:25
+ discounts:[{code:'WELCOME10',pct:10,active:true,used:14,tags:[],auto:false},{code:'ROUNDNECK20',pct:20,active:true,used:6,tags:['Round Neck'],auto:true},{code:'NAVY15',pct:15,active:true,used:2,tags:['Navy Blue'],auto:false},{code:'FESTIVE20',pct:20,active:false,used:0,tags:['Festive'],auto:false}],
+ nextOrder:1000+ORDN+1,nextProduct:26
 });
+const seed=()=>{const s=seed0();s.products=s.products.map(defs);s.reviews=genReviews(s.products);return s};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.products)S=seed();
 S.cfg=S.cfg||{pay:{'Credit and debit cards':true,'UPI':true,'PayPal':true,'Cash on delivery':false},ship:[['Standard delivery (3-5 days)',6],['Express delivery (1-2 days)',14],['Free shipping over $75',0]],tax:'18% tax included in prices'};
@@ -192,8 +243,6 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let ordView=null,cart=[],mode='store',view={name:'home'},adm='dashboard',disc=null,drawer=false,pdp={},editing=null,flash='';
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const hx=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
-const tone=(h,a)=>'#'+hx(h).map(v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a))).toString(16).padStart(2,'0')).join('');
 let uid=0;
 const BACK={men:'#e8e6e1',women:'#f0e6e0',kids:'#f5eddb'};
 function art(p,view){
@@ -260,6 +309,12 @@ function art(p,view){
   det+=`<path d="M100 44 H200 V66 H100Z" fill="${dk}" fill-opacity=".3"/>`+st('M100 66 H200',.4,1.2);
   for(let i=0;i<13;i++){const x0=104+i*7.6,x1=50+i*16.7;det+=st(`M${x0} 68 L${x1} 332`,i%2?.12:.3,i%2?2:1.4)}
   det+=hi('M130 80 L100 330')+dash('M46 326 H254')+`<rect x="144" y="46" width="12" height="16" rx="2" fill="#d4cdbb" stroke="#0004"/>`;
+ }else if(T==='Kurta Sets'){
+  d='M104 38 L128 32 Q150 48 172 32 L196 38 L246 72 L262 222 L234 228 L214 126 L212 268 L196 268 L190 338 L156 338 L150 268 L144 338 L110 338 L104 268 L88 268 L86 126 L66 228 L38 222 L54 72 Z';
+  det+=fold('M96 190 Q150 204 206 188')+hi('M112 110 Q120 190 108 250')+st('M86 126 Q94 90 104 44',.25,1.2)+st('M214 126 Q206 90 196 44',.25,1.2)+st('M128 32 Q150 48 172 32',.6,8)+st('M150 46 V150',.4,1.3)+st('M104 268 H212',.35,1.4)+st('M150 268 V338',.3,1.3)+st('M90 262 Q86 270 88 268',.2,1)+dash('M44 214 L70 220')+dash('M256 214 L230 220')+dash('M92 258 H210')+`<path d="M104 268 Q150 280 196 268" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="6" filter="url(#${id}b)"/>`;
+  if(!back){for(let i=0;i<9;i++){const x=110+i*10,y=70+Math.sin(i/8*Math.PI)*22;det+=`<circle cx="${x}" cy="${y}" r="3" fill="#eef2f7" stroke="${dk}" stroke-opacity=".6"/><circle cx="${x}" cy="${y}" r="1" fill="${dk}" fill-opacity=".5"/>`}
+   for(let i=0;i<5;i++){det+=`<circle cx="${150}" cy="${58+i*16}" r="2.4" fill="#eef2f7" stroke="${dk}" stroke-opacity=".6"/>`}
+   det+=`<path d="M112 100 Q150 124 188 100" fill="none" stroke="${lt}" stroke-opacity=".6" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round"/>`;over+=btn(150,150)+`<path d="M110 34 L138 36 Q196 140 232 300 L204 304 Q160 180 100 62 Z" fill="${tone(c,.1)}" stroke="${dk}" stroke-opacity=".45" stroke-width="1.2" opacity=".94"/><path d="M122 50 Q180 150 212 290" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="4"/><path d="M114 40 L140 40" stroke="${dk}" stroke-opacity=".4"/>`+[0,1,2,3,4].map(i=>`<circle cx="${130+i*17}" cy="${88+i*34}" r="2.4" fill="#eef2f7" stroke="${dk}" stroke-opacity=".5"/>`).join('')}
  }
  if(!d)d='M60 40 H240 V330 H60Z';
  const denim=/Jeans|Denim/.test(T+p.title)||pat==='denim';tex=denim?.3:tex;
@@ -280,17 +335,13 @@ function art(p,view){
  const sc=kid?.8:1,tf=(T==='Shorts'?'translate(0 62) ':'')+(kid?`translate(150 345) scale(${sc}) translate(-150 -345)`:''),tr=tf?`transform="${tf}"`:'';
  const vb=view==='detail'?'62 28 176 220':'0 0 300 375';
  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(p.title)} ${view}">${defs}<rect x="-20" y="-20" width="340" height="415" fill="url(#${id}g)"/><ellipse cx="150" cy="352" rx="96" ry="7" fill="#000" opacity=".1" filter="url(#${id}b)"/><g ${tr}>${body}</g></svg>`}
-const pic=(p,v)=>p.img?`<img src="${p.img}" alt="${esc(p.title)}" style="width:100%;height:100%;object-fit:cover;display:block">`:art(p,v);
-const thumb=(p,cls,v)=>`<div class="${cls}" style="background:${p.color}">${pic(p,v)}</div>`;
-const priceHtml=p=>`<span class="price"><b>${money(p.price)}</b>${p.compare?`<s>${money(p.compare)}</s>`:''}</span>`;
-const rate=p=>(4+((p.id*7)%10)/10).toFixed(1),rcount=p=>20+(p.id*37)%180;
-const stars=p=>`<div class="stars" aria-label="Rated ${rate(p)} out of 5"><span>${'★'.repeat(Math.round(rate(p)))}${'☆'.repeat(5-Math.round(rate(p)))}</span> <small>${rate(p)} (${rcount(p)})</small></div>`;
+const thumb=(p,cls,v,ink)=>`<div class="${cls}" style="background:${p.color}">${pic(p,v,ink)}</div>`;
 let visitors=18+Math.floor(Math.random()*9),feed=[];
 const ago=o=>{if(!o.live)return o.date;const m=Math.floor((Date.now()-o.live)/60000);return m<1?'Just now':m+' min ago'};
 const live=()=>S.products.filter(p=>p.status==='active');
 const cartCount=()=>cart.reduce((a,l)=>a+l.qty,0);
-const sub=()=>cart.reduce((a,l)=>a+l.qty*S.products.find(p=>p.id===l.pid).price,0);
-const discAmt=()=>disc?Math.round(sub()*disc.pct)/100:0;
+const sub=()=>cart.reduce((a,l)=>a+l.qty*unit(S.products.find(p=>p.id===l.pid)),0);
+const discAmt=()=>disc&&!disc.auto?Math.round(eligible(disc)*disc.pct)/100:0;
 
 function render(){
  document.documentElement.style.setProperty('--accent',S.settings.accent);
@@ -301,7 +352,7 @@ function render(){
 /* ---------- storefront ---------- */
 const DN={men:'Men',women:'Women',kids:'Kids'};
 let editImg=null;
-function card(p){return `<div class="card" data-act="pdp" data-id="${p.id}"><div class="img" style="background:${p.color}">${p.tag?`<span class="badge">${p.stock?p.tag:'Sold out'}</span>`:(!p.stock?'<span class="badge">Sold out</span>':'')}${pic(p)}${p.img?'':`<div class="alt">${art(p,'back')}</div>`}</div><div class="dp">${DN[p.dept]||''} · ${p.type}</div><h3>${esc(p.title)}</h3>${stars(p)}${priceHtml(p)}</div>`}
+function card(p){return `<div class="card" data-act="pdp" data-id="${p.id}"><div class="img" style="background:${p.color}">${p.tag?`<span class="badge">${p.stock?p.tag:'Sold out'}</span>`:(!p.stock?'<span class="badge">Sold out</span>':'')}${pic(p)}${p.img?'':`<div class="alt">${art(p,'back')}</div>`}</div><div class="dp">${DN[p.dept]||''} · ${p.type}</div><h3>${esc(p.title)}</h3>${stars(p)}${sw(p)}${priceHtml(p)}</div>`}
 function store(){
  const head=`<div class="ann">${esc(S.settings.announcement)}</div><header class="head"><div class="wrap"><div class="logo" data-act="home">Fashion</div><nav class="nav"><a data-act="coll" data-t="">Shop all</a><a data-act="coll" data-d="men">Men</a><a data-act="coll" data-d="women">Women</a><a data-act="coll" data-d="kids">Kids</a><a data-act="coll" data-sale="1">Sale</a></nav><input type="text" id="q" class="sq" placeholder="Search products" aria-label="Search products" value="${view.name==='search'?esc(view.q):''}"><button class="btn ghost sm cartbtn" data-act="cart">Cart (${cartCount()})</button></div></header>`;
  let body='';
@@ -319,16 +370,8 @@ function store(){
   body=`<div class="wrap" style="padding-block:32px"><h2>${view.sale?'Sale':(view.d?DN[view.d]+(view.t?' · '+view.t:''):(view.t||'All products'))} <span style="color:var(--mute);font-size:15px;font-weight:400">${list.length} items</span></h2>
   <div class="bar"><label>Department <select id="fdept"><option value="">All</option>${['men','women','kids'].map(d=>`<option value="${d}" ${view.d===d?'selected':''}>${DN[d]}</option>`).join('')}</select></label><label>Category <select id="ftype"><option value="">All</option>${types.map(t=>`<option ${view.t===t?'selected':''}>${t}</option>`).join('')}</select></label><label>Sort <select id="fsort"><option value="">Featured</option><option value="low" ${view.sort==='low'?'selected':''}>Price: low to high</option><option value="high" ${view.sort==='high'?'selected':''}>Price: high to low</option></select></label></div>
   <div class="grid">${list.map(card).join('')||'<p>No products found.</p>'}</div></div>`;
- }else if(view.name==='search'){const q=(view.q||'').toLowerCase(),r=live().filter(p=>(p.title+' '+p.type).toLowerCase().includes(q));body=`<div class="wrap" style="padding-block:32px"><h2>Search results for "${esc(view.q)}" <span style="color:var(--mute);font-size:15px;font-weight:400">${r.length} found</span></h2><div class="grid">${r.map(card).join('')||'<p>No products match your search.</p>'}</div></div>`}
- else if(view.name==='pdp'){
-  const p=S.products.find(x=>x.id===view.id);const sz=pdp.size||'';
-  body=`<div class="wrap"><div class="pdp"><div><div class="img" style="background:${p.color}">${pic(p,pdp.v||'front')}</div>${p.img?'':`<div class="gal">${['front','back','detail'].map(v=>`<button data-act="pview" data-v="${v}" aria-pressed="${(pdp.v||'front')===v}" aria-label="${v} view" style="background:${p.color}">${art(p,v)}</button>`).join('')}</div>`}</div><div><div style="color:var(--mute)">Fashion · ${DN[p.dept]||''} · ${p.type}</div><h1 style="font-size:32px;margin:4px 0 8px">${esc(p.title)}</h1><div style="font-size:20px">${priceHtml(p)}</div>${stars(p)}<div class="pill warn" id="viewing" style="margin-top:8px">● ${3+visitors%7} people viewing this now</div>
-  <p style="color:var(--mute);max-width:52ch">Soft, durable fabric with a clean modern fit. Machine washable. ${p.stock?`<span class="pill good">${p.stock} in stock</span>`:'<span class="pill bad">Sold out</span>'}</p>
-  <b>Size</b><div class="sizes">${p.sizes.map(s=>`<button data-act="size" data-s="${s}" aria-pressed="${sz===s}">${s}</button>`).join('')}</div>
-  <button class="btn" style="width:100%;max-width:340px" data-act="add" data-id="${p.id}" ${p.stock?'':'disabled'}>${p.stock?'Add to cart':'Sold out'}</button>
-  <p style="color:var(--mute);margin-top:18px">Free returns within 30 days.</p>
-  <h3 style="margin-top:22px">Customer reviews</h3>${[['Priya N.','Fits perfectly and the fabric feels premium.'],['Daniel B.','Great quality for the price. Fast delivery.'],['Sophie L.','Second one I have bought. Colour matches the photos.']].map((r,i)=>`<div style="padding-block:8px;border-bottom:1px solid var(--line)"><b>${r[0]}</b> <span style="color:var(--warn)">${'★'.repeat(5-(i==1?1:0))}</span><div style="color:var(--mute)">${r[1]}</div></div>`).join('')}</div></div>
-  <h2>You may also like</h2><div class="grid">${live().filter(x=>x.id!==p.id).slice(0,4).map(card).join('')}</div></div>`;
+ }else if(view.name==='search'){const q=(view.q||'').toLowerCase(),r=live().filter(p=>(p.title+' '+p.type+' '+(p.tags||[]).join(' ')+' '+p.sku).toLowerCase().includes(q));body=`<div class="wrap" style="padding-block:32px"><h2>Search results for "${esc(view.q)}" <span style="color:var(--mute);font-size:15px;font-weight:400">${r.length} found</span></h2><div class="grid">${r.map(card).join('')||'<p>No products match your search.</p>'}</div></div>`}
+ else if(view.name==='pdp'){body=pdpHtml(prod(view.id))
  }else if(view.name==='cart'){body=`<div class="wrap" style="padding-block:32px"><h2>Your cart</h2><div style="max-width:640px">${cartBody()}</div></div>`}
  else if(view.name==='checkout'){
   body=`<div class="wrap"><div class="two"><div class="box"><h2 style="font-size:20px;margin-bottom:14px">Contact and delivery</h2>
@@ -342,12 +385,106 @@ function store(){
  const dr=drawer&&S.settings.cartType==='drawer'?`<div class="drawer" data-act="closedrawer"><aside data-stop><div class="row" style="justify-content:space-between"><h3>Your cart</h3><button class="btn ghost sm" data-act="closedrawer">Close</button></div>${cartBody()}</aside></div>`:'';
  return head+body+`<footer class="foot"><div class="wrap">© 2026 Fashion · Demo store built on the Shopify theme · Sample products only</div></footer>`+dr;
 }
-function cartLines(ctl){return cart.map((l,i)=>{const p=S.products.find(x=>x.id===l.pid);return `<div class="line">${thumb(p,'th')}<div><b>${esc(p.title)}</b><div style="color:var(--mute)">Size ${l.size}</div>${ctl?`<span class="qty"><button data-act="dec" data-i="${i}" aria-label="Decrease">−</button>${l.qty}<button data-act="inc" data-i="${i}" aria-label="Increase">+</button></span> <button class="btn ghost sm" data-act="rm" data-i="${i}">Remove</button>`:`× ${l.qty}`}</div><b>${money(p.price*l.qty)}</b></div>`}).join('')}
+function cartLines(ctl){return cart.map((l,i)=>{const p=S.products.find(x=>x.id===l.pid);const cc=(p.colors||[]).find(c=>c.n===l.color);return `<div class="line">${thumb(p,'th','front',cc&&cc.h)}<div><b>${esc(p.title)}</b><div style="color:var(--mute)">Size ${l.size}${l.color?' · '+esc(l.color):''}</div>${ctl?`<span class="qty"><button data-act="dec" data-i="${i}" aria-label="Decrease">−</button>${l.qty}<button data-act="inc" data-i="${i}" aria-label="Increase">+</button></span> <button class="btn ghost sm" data-act="rm" data-i="${i}">Remove</button>`:`× ${l.qty}`}</div><b>${money(unit(p)*l.qty)}</b></div>`}).join('')}
 function totals(){const d=discAmt(),sh=sub()-d>=75||!cart.length?0:6;return `<div style="margin-top:10px"><div class="tot"><span>Subtotal</span><span>${money(sub())}</span></div>${disc?`<div class="tot"><span>Discount ${disc.code}</span><span>−${money(d)}</span></div>`:''}<div class="tot"><span>Shipping</span><span>${sh?money(sh):'Free'}</span></div><div class="tot" style="font-size:17px"><b>Total</b><b>${money(sub()-d+sh)}</b></div></div>`}
 function cartBody(){if(!cart.length)return `<p style="color:var(--mute)">Your cart is empty.</p>`;
  return cartLines(true)+`<div class="row" style="margin-top:12px"><input type="text" id="dc" placeholder="Discount code" aria-label="Discount code" value="${disc?disc.code:''}"><button class="btn ghost sm" data-act="applydc">Apply</button></div>`+totals()+`<button class="btn" style="width:100%;margin-top:12px" data-act="checkout">Checkout</button>`}
+/* ---------- catalog features ---------- */
+const prod=id=>S.products.find(p=>p.id===id);
+const pic=(p,v,ink)=>p.img?`<img src="${p.img}" alt="${esc(p.title)}" style="width:100%;height:100%;object-fit:cover;display:block">`:art(ink?{...p,ink}:p,v);
+const autoDisc=p=>{let b=0;(S.discounts||[]).forEach(d=>{if(d.active&&d.auto&&(d.tags||[]).some(t=>(p.tags||[]).includes(t))&&d.pct>b)b=d.pct});return b};
+const unit=p=>{const a=autoDisc(p);return a?Math.round(p.price*(100-a))/100:p.price};
+const priceHtml=p=>{const a=autoDisc(p);return a?`<span class="price"><b>${money(unit(p))}</b><s>${money(p.price)}</s><span class="off">${a}% off</span></span>`:`<span class="price"><b>${money(p.price)}</b>${p.compare?`<s>${money(p.compare)}</s>`:''}</span>`};
+const revs=pid=>(S.reviews||[]).filter(r=>r.pid===pid&&r.status==='approved');
+const rcount=p=>revs(p.id).length;
+const rate=p=>{const r=revs(p.id);return r.length?(r.reduce((a,x)=>a+x.rating,0)/r.length).toFixed(1):'0.0'};
+const star=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
+const stars=p=>rcount(p)?`<div class="stars" aria-label="Rated ${rate(p)} out of 5"><span>${star(rate(p))}</span> <small>${rate(p)} (${rcount(p)})</small></div>`:`<div class="stars"><small>No reviews yet</small></div>`;
+const eligible=d=>cart.reduce((a,l)=>{const p=prod(l.pid);return a+(!(d.tags||[]).length||d.tags.some(t=>(p.tags||[]).includes(t))?l.qty*unit(p):0)},0);
+const sw=p=>`<div class="sws">${(p.colors||[]).slice(0,5).map(c=>`<i class="sw" title="${esc(c.n)}" style="background:${c.h}"></i>`).join('')}${(p.colors||[]).length>5?`<small>+${p.colors.length-5}</small>`:''}</div>`;
+function clean(h){const t=document.createElement('template');t.innerHTML=h;const ok={B:1,STRONG:1,I:1,EM:1,U:1,UL:1,OL:1,LI:1,P:1,BR:1,H4:1};(function w(n){[...n.childNodes].forEach(c=>{if(c.nodeType===1){w(c);if(!ok[c.tagName]){c.replaceWith(...c.childNodes);return}[...c.attributes].forEach(a=>c.removeAttribute(a.name))}else if(c.nodeType!==3)c.remove()})})(t.content);return t.innerHTML}
+const kvt=(rows)=>`<table class="kvt">${rows.filter(r=>r[0]||r[1]).map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
+const lines=s=>esc(s).replace(/\n/g,'<br>');
+function pdpHtml(p){
+ const cols=p.colors&&p.colors.length?p.colors:[{n:'Default',h:p.ink,s:'STD'}],col=cols.find(c=>c.n===pdp.color)||cols[0],sz=pdp.size||'',v=pdp.v||'front',tab=pdp.tab||'desc',rv=revs(p.id);
+ const sku=p.sku+'-'+col.s,tabs=[['desc','Description'],['det','Details & highlights'],['size','Size chart'],['ship','Shipping & returns'],['mfg','Manufacturing'],['rev','Reviews ('+rv.length+')']];
+ const cnt=[1,2,3,4,5].map(n=>rv.filter(r=>Math.round(r.rating)===n).length);
+ const pane={
+  desc:`<div class="rte">${p.desc||''}</div>`,
+  det:`<div class="cols"><div><h4>Fabric details</h4>${kvt(p.fabric||[])}</div><div><h4>Product highlights</h4>${kvt(p.hl||[])}</div></div>`,
+  size:`<h4>Size chart</h4><div class="tbl"><table><thead><tr>${(p.chart.head||[]).map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${(p.chart.rows||[]).map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):'<b>'+esc(c)+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p style="color:var(--mute);font-size:13px">Body measurements in inches. If you are between sizes, we suggest going one size up.</p>`,
+  ship:`<div class="cols"><div><h4>Shipping details</h4><p>${lines(p.ship||'')}</p></div><div><h4>Return &amp; refund policy</h4><p>${lines(p.ret||'')}</p></div></div>`,
+  mfg:`<h4>Manufacturing details</h4>${kvt([['Manufactured by',(p.mfg||[])[0]||''],['Country of origin',(p.mfg||[])[1]||''],['Address',(p.mfg||[])[2]||'']])}`,
+  rev:`<div class="cols"><div><div style="font:600 34px var(--display)">${rate(p)}<small style="font-size:14px;color:var(--mute)"> / 5</small></div><div class="stars"><span>${star(rate(p))}</span> <small>${rv.length} review${rv.length===1?'':'s'}</small></div>${[5,4,3,2,1].map(n=>`<div class="rb"><span>${n}★</span><i><b style="width:${rv.length?cnt[n-1]/rv.length*100:0}%"></b></i><span>${cnt[n-1]}</span></div>`).join('')}</div>
+   <div class="box"><h4>Write a review</h4><div class="fld"><label for="rv-name">Your name</label><input id="rv-name" type="text" value="Guest"></div><div class="fld"><label for="rv-rate">Rating</label><select id="rv-rate">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} stars</option>`).join('')}</select></div><div class="fld"><label for="rv-text">Review</label><textarea id="rv-text" rows="3" style="width:100%"></textarea></div><button class="btn sm" data-act="postrev" data-id="${p.id}">Submit review</button></div></div>
+   ${rv.map(r=>`<div style="padding-block:10px;border-bottom:1px solid var(--line)"><b>${esc(r.name)}</b> <span style="color:var(--warn)">${star(r.rating)}</span> <small style="color:var(--mute)">${r.date}</small><div style="color:var(--mute)">${esc(r.text)}</div></div>`).join('')||'<p style="color:var(--mute)">Be the first to review this product.</p>'}`
+ }[tab];
+ return `<div class="wrap"><div class="pdp"><div><div class="img" style="background:${p.color}">${pic(p,v,col.h)}</div>${p.img?'':`<div class="gal">${['front','back','detail'].map(x=>`<button data-act="pview" data-v="${x}" aria-pressed="${v===x}" aria-label="${x} view" style="background:${p.color}">${art({...p,ink:col.h},x)}</button>`).join('')}</div>`}</div>
+ <div><div style="color:var(--mute)">Fashion · ${DN[p.dept]||''} · ${p.type}</div><h1 style="font-size:32px;margin:4px 0 8px">${esc(p.title)}</h1><div style="font-size:22px">${priceHtml(p)}</div>${stars(p)}
+ <div style="color:var(--mute);font-size:13px;margin-top:6px">SKU: <b id="sku" style="color:var(--ink)">${esc(sku)}</b></div>
+ <div class="pill warn" id="viewing" style="margin-top:8px">● ${3+visitors%7} people viewing this now</div>
+ ${(p.hl||[]).length?`<div class="hlrow">${p.hl.slice(0,3).map(h=>`<span><small>${esc(h[0])}</small>${esc(h[1])}</span>`).join('')}</div>`:''}
+ <p style="margin:12px 0 4px"><b>Colour:</b> ${esc(col.n)}</p><div class="sws big">${cols.map(c=>`<button class="swb" data-act="pcolor" data-c="${esc(c.n)}" aria-pressed="${c.n===col.n}" aria-label="${esc(c.n)}" title="${esc(c.n)}" style="--c:${c.h}"></button>`).join('')}</div>
+ <div class="row" style="justify-content:space-between;max-width:340px"><b>Size</b><a data-act="ptab" data-t="size" data-go="1" style="cursor:pointer;color:var(--accent);font-size:13px;text-decoration:underline">Size chart</a></div><div class="sizes">${p.sizes.map(s=>`<button data-act="size" data-s="${s}" aria-pressed="${sz===s}">${s}</button>`).join('')}</div>
+ ${p.stock?`<span class="pill good">${p.stock} in stock</span>`:'<span class="pill bad">Sold out</span>'}
+ <div style="margin-top:12px"><button class="btn" style="width:100%;max-width:340px" data-act="add" data-id="${p.id}" ${p.stock?'':'disabled'}>${p.stock?'Add to cart':'Sold out'}</button></div>
+ <div class="tags">${(p.tags||[]).map(t=>`<a data-act="tagsearch" data-v="${esc(t)}">#${esc(t)}</a>`).join('')}</div>
+ <div class="assure"><span>7-day easy returns</span><span>Free shipping over $75</span><span>Secure payments</span></div></div></div>
+ <div id="ptabs"><div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-act="ptab" data-t="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}</div><div class="tabp">${pane}</div></div>
+ <h2 style="margin-top:34px">You may also like</h2><div class="grid">${live().filter(x=>x.id!==p.id&&x.dept===p.dept).concat(live().filter(x=>x.dept!==p.dept)).slice(0,4).map(card).join('')}</div></div>`}
+/* ---- admin: product editor ---- */
+let ed=null,cp={code:'',pct:15,tags:[],auto:true},rp='daily',rvf='all';
+const blank=()=>defs({id:0,title:'',dept:'men',type:'T-Shirts',price:0,compare:0,stock:0,sizes:['S','M','L'],status:'active',color:BACK.men,ink:'#2f6f66',tag:'New',sku:'',colors:[{n:'Teal',h:'#2f6f66',s:'TEA'}],tags:[],pat:''});
+function syncEd(){if(!ed||!$('#e-title'))return;const g=i=>{const e=$('#'+i);return e?e.value:''};
+ Object.assign(ed,{title:g('e-title'),dept:g('e-dept'),type:g('e-type'),sku:g('e-sku').trim().toUpperCase(),price:+g('e-price')||0,compare:+g('e-comp')||0,stock:+g('e-stock')||0,sizes:g('e-sizes').split(',').map(s=>s.trim()).filter(Boolean),status:g('e-status'),ship:g('e-ship'),ret:g('e-ret'),mfg:[g('e-m1'),g('e-m2'),g('e-m3')],chart:{head:g('e-chead').split(',').map(s=>s.trim()).filter(Boolean),rows:g('e-crows').split('\n').map(l=>l.split(',').map(s=>s.trim())).filter(r=>r.some(Boolean))}});
+ const de=$('#e-desc');if(de)ed.desc=clean(de.innerHTML);
+ document.querySelectorAll('.kv').forEach(e=>{ed[e.dataset.l][+e.dataset.i][+e.dataset.f]=e.value});
+ document.querySelectorAll('.cl').forEach(e=>{ed.colors[+e.dataset.i][e.dataset.f]=e.value})}
+function kvRows(l,arr,a,b){return arr.map((r,i)=>`<div class="row kvr"><input class="kv" data-l="${l}" data-i="${i}" data-f="0" type="text" value="${esc(r[0])}" placeholder="${a}" aria-label="${a}"><input class="kv" data-l="${l}" data-i="${i}" data-f="1" type="text" value="${esc(r[1])}" placeholder="${b}" aria-label="${b}"><button class="btn ghost sm" data-act="rmrow" data-l="${l}" data-i="${i}" aria-label="Remove row">✕</button></div>`).join('')}
+function editor(){const p=ed,all=[...new Set(S.products.flatMap(x=>x.tags||[]))].sort(),sug=all.filter(t=>!p.tags.includes(t)).slice(0,12);
+ return `<div class="row" style="justify-content:space-between"><h2>${p.id?'Edit product':'Add product'}</h2><div class="row"><button class="btn" data-act="saveprod">Save product</button><button class="btn ghost" data-act="cancel">Cancel</button></div></div>
+ <div class="edg"><div class="box"><h3>Basics</h3><div class="fld"><label for="e-title">Title</label><input id="e-title" type="text" value="${esc(p.title)}"></div>
+ <div class="row"><div class="fld"><label for="e-dept">Department</label><select id="e-dept">${['men','women','kids'].map(d=>`<option value="${d}" ${p.dept===d?'selected':''}>${DN[d]}</option>`).join('')}</select></div><div class="fld"><label for="e-type">Category</label><select id="e-type">${['T-Shirts','Shirts','Jeans','Pants','Shorts','Skirts','Dresses','Hoodies','Jackets','Kurta Sets'].map(t=>`<option ${p.type===t?'selected':''}>${t}</option>`).join('')}</select></div><div class="fld"><label for="e-status">Status</label><select id="e-status"><option value="active" ${p.status==='active'?'selected':''}>Active (visible)</option><option value="draft" ${p.status==='draft'?'selected':''}>Draft (hidden)</option></select></div></div>
+ <div class="row"><div class="fld"><label for="e-sku">SKU (unique)</label><input id="e-sku" type="text" value="${esc(p.sku)}" style="text-transform:uppercase"></div><div class="fld"><label for="e-price">Price ($)</label><input id="e-price" type="number" min="0" value="${p.price}"></div><div class="fld"><label for="e-comp">Compare-at ($)</label><input id="e-comp" type="number" min="0" value="${p.compare}"></div><div class="fld"><label for="e-stock">Inventory</label><input id="e-stock" type="number" min="0" value="${p.stock}"></div></div>
+ <div class="fld"><label for="e-sizes">Sizes (comma separated)</label><input id="e-sizes" type="text" value="${esc(p.sizes.join(', '))}"></div></div>
+ <div class="box"><h3>Product photo</h3><div class="upl"><div class="pv" id="e-pv" style="background:${p.color}">${pic({...p,img:editImg||p.img},'front',(p.colors[0]||{}).h)}</div><div><input type="file" id="e-img" accept="image/*" aria-label="Upload product photo"><div style="color:var(--mute);font-size:13px;margin-top:6px">Upload a real photo (JPG or PNG). It replaces the sample image in the store.</div>${p.img||editImg?`<button class="btn ghost sm" style="margin-top:8px" data-act="rmimg">Remove photo</button>`:''}</div></div></div>
+ <div class="box"><h3>Colour variations</h3><p class="hint">Each colour has its own swatch and SKU code. The full SKU shown to customers is base SKU + colour code.</p>${p.colors.map((c,i)=>`<div class="row kvr"><input class="cl" data-i="${i}" data-f="h" type="color" value="${c.h}" aria-label="Colour swatch" style="width:46px;padding:2px"><input class="cl" data-i="${i}" data-f="n" type="text" value="${esc(c.n)}" placeholder="Colour name" aria-label="Colour name"><input class="cl" data-i="${i}" data-f="s" type="text" value="${esc(c.s)}" placeholder="SKU code" aria-label="Colour SKU code" style="width:90px;text-transform:uppercase"><span class="hint" style="white-space:nowrap">${esc(p.sku)}-${esc(c.s)}</span><button class="btn ghost sm" data-act="rmcolor" data-i="${i}" aria-label="Remove colour">✕</button></div>`).join('')}<button class="btn ghost sm" data-act="addcolor">+ Add colour</button></div>
+ <div class="box"><h3>Product tags</h3><div class="chips">${p.tags.map((t,i)=>`<span class="chip">${esc(t)}<button data-act="rmtag" data-i="${i}" aria-label="Remove tag ${esc(t)}">×</button></span>`).join('')||'<span class="hint">No tags yet</span>'}</div><div class="row" style="margin-top:8px"><input id="e-tagin" type="text" placeholder="Add a tag, e.g. Navy Blue, V-Neck" style="flex:1;min-width:160px"><button class="btn ghost sm" data-act="addtag">Add tag</button></div>${sug.length?`<div class="hint" style="margin-top:8px">Existing tags: ${sug.map(t=>`<a class="tagsug" data-act="addtag" data-v="${esc(t)}">${esc(t)}</a>`).join('')}</div>`:''}<p class="hint">Tags are used for filtering, search and for tag-based discounts and coupons.</p></div>
+ <div class="box"><h3>Product description</h3><div class="rtb"><button data-act="fmt" data-c="bold" aria-label="Bold"><b>B</b></button><button data-act="fmt" data-c="italic" aria-label="Italic"><i>I</i></button><button data-act="fmt" data-c="underline" aria-label="Underline"><u>U</u></button><button data-act="fmt" data-c="formatBlock" data-v="h4">Heading</button><button data-act="fmt" data-c="formatBlock" data-v="p">Paragraph</button><button data-act="fmt" data-c="insertUnorderedList">• List</button><button data-act="fmt" data-c="insertOrderedList">1. List</button><button data-act="fmt" data-c="removeFormat">Clear</button></div><div id="e-desc" class="rte ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Product description">${p.desc||''}</div></div>
+ <div class="box"><h3>Fabric details</h3><p class="hint">Example: Kurta Color: Beige · Dupatta Color: Beige · Bottom Color: Beige · Kurta Fabric: Japanese Fabric</p>${kvRows('fabric',p.fabric,'Label','Value')}<button class="btn ghost sm" data-act="addrow" data-l="fabric">+ Add detail</button></div>
+ <div class="box"><h3>Product highlights</h3><p class="hint">Example: Pattern: Solid · Material: Synthetic</p>${kvRows('hl',p.hl,'Attribute','Value')}<button class="btn ghost sm" data-act="addrow" data-l="hl">+ Add highlight</button></div>
+ <div class="box"><h3>Size chart</h3><div class="fld"><label for="e-chead">Columns (comma separated)</label><input id="e-chead" type="text" value="${esc(p.chart.head.join(', '))}"></div><div class="fld"><label for="e-crows">Rows (one per line, values comma separated)</label><textarea id="e-crows" rows="5" style="width:100%">${esc(p.chart.rows.map(r=>r.join(', ')).join('\n'))}</textarea></div><button class="btn ghost sm" data-act="chartTpl">Fill from category template</button></div>
+ <div class="box"><h3>Shipping, returns and manufacturing</h3><div class="fld"><label for="e-ship">Shipping details</label><textarea id="e-ship" rows="3" style="width:100%">${esc(p.ship)}</textarea></div><div class="fld"><label for="e-ret">Return and refund policy</label><textarea id="e-ret" rows="3" style="width:100%">${esc(p.ret)}</textarea></div><div class="row"><div class="fld"><label for="e-m1">Manufactured by</label><input id="e-m1" type="text" value="${esc(p.mfg[0])}"></div><div class="fld"><label for="e-m2">Country of origin</label><input id="e-m2" type="text" value="${esc(p.mfg[1])}"></div></div><div class="fld"><label for="e-m3">Manufacturing address</label><input id="e-m3" type="text" value="${esc(p.mfg[2])}"></div></div>
+ ${p.id?`<div class="box"><h3>Ratings and reviews</h3><div>${rcount(p)} published review${rcount(p)===1?'':'s'} · average ${rate(p)} / 5</div><button class="btn ghost sm" style="margin-top:8px" data-act="adm" data-k="reviews">Manage reviews</button></div>`:''}
+ </div><div class="row" style="margin-top:14px"><button class="btn" data-act="saveprod">Save product</button><button class="btn ghost" data-act="cancel">Cancel</button></div>`}
+/* ---- admin: coupons ---- */
+function syncCp(){const c=$('#d-code');if(!c)return;cp.code=c.value;cp.pct=+$('#d-pct').value||10;cp.auto=$('#d-auto').checked}
+function couponsHtml(){const all=[...new Set(S.products.flatMap(x=>x.tags||[]))].sort();
+ return `<h2>Discounts and coupons</h2><div class="box" style="margin-bottom:14px"><h3 style="margin-bottom:8px">Create coupon</h3><div class="row"><input type="text" id="d-code" placeholder="CODE" aria-label="Code" value="${esc(cp.code)}" style="text-transform:uppercase"><input type="number" id="d-pct" min="1" max="90" value="${cp.pct}" aria-label="Percent off" style="width:90px"><span>% off</span></div>
+ <div style="margin-top:12px"><b>Apply to products with these tags</b> <span class="hint">(leave empty for the whole order)</span><div class="chips" style="margin-top:8px">${all.map(t=>`<button class="chip pick" data-act="cptag" data-v="${esc(t)}" aria-pressed="${cp.tags.includes(t)}">${esc(t)}</button>`).join('')}</div></div>
+ <label class="row" style="margin-top:12px"><input type="checkbox" id="d-auto" ${cp.auto?'checked':''}> Apply automatically to eligible tagged products (no code needed, price shows original and discounted)</label><button class="btn" style="margin-top:12px" data-act="adddisc">Create coupon</button></div>
+ <div class="tbl"><table><thead><tr><th>Code</th><th>Discount</th><th>Applies to</th><th>Mode</th><th>Used</th><th>Status</th><th></th></tr></thead><tbody>${S.discounts.map((d,i)=>`<tr><td><b>${esc(d.code)}</b></td><td>${d.pct}% off</td><td>${(d.tags||[]).length?d.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join(' '):'Whole order'}</td><td>${d.auto&&(d.tags||[]).length?'<span class="pill good">Automatic</span>':'Code at checkout'}</td><td>${d.used}</td><td><button class="btn ghost sm" data-act="togdisc" data-i="${i}">${d.active?'Active · turn off':'Off · turn on'}</button></td><td><button class="btn danger sm" data-act="deldisc" data-i="${i}">Delete</button></td></tr>`).join('')}</tbody></table></div><p class="tip" style="margin-top:12px">Try it: an automatic tag coupon changes the product prices in the storefront straight away (original price struck through). Code coupons are applied in the cart and only discount the eligible products.</p>`}
+/* ---- admin: reviews ---- */
+function reviewsHtml(){const L=(S.reviews||[]).filter(r=>rvf==='all'||r.status===rvf).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);const n=s=>(S.reviews||[]).filter(r=>r.status===s).length;
+ return `<h2>Ratings and reviews</h2><div class="box" style="margin-bottom:14px"><h3 style="margin-bottom:8px">Add a review</h3><div class="row"><select id="ar-p" aria-label="Product">${S.products.map(p=>`<option value="${p.id}">${esc(p.title)}</option>`).join('')}</select><input id="ar-n" type="text" placeholder="Customer name" aria-label="Customer name"><select id="ar-r" aria-label="Rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} stars</option>`).join('')}</select></div><div class="row" style="margin-top:8px"><input id="ar-t" type="text" placeholder="Review text" aria-label="Review text" style="flex:1;min-width:200px"><button class="btn" data-act="addrev">Add review</button></div></div>
+ <div class="row" style="margin-bottom:10px">${[['all','All ('+(S.reviews||[]).length+')'],['pending','Pending ('+n('pending')+')'],['approved','Published ('+n('approved')+')'],['hidden','Hidden ('+n('hidden')+')']].map(([k,l])=>`<button class="btn ${rvf===k?'':'ghost'} sm" data-act="rvf" data-k="${k}">${l}</button>`).join('')}</div>
+ <div class="tbl"><table><thead><tr><th>Product</th><th>Customer</th><th>Rating</th><th>Review</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>${L.slice(0,40).map(r=>{const p=prod(r.pid);return `<tr><td>${p?esc(p.title):'Deleted product'}</td><td>${esc(r.name)}</td><td style="color:var(--warn);white-space:nowrap">${star(r.rating)}</td><td style="max-width:280px">${esc(r.text)}</td><td>${r.date}</td><td><span class="pill ${r.status==='approved'?'good':(r.status==='pending'?'warn':'')}">${r.status==='approved'?'Published':r.status==='pending'?'Pending':'Hidden'}</span></td><td class="row"><button class="btn ghost sm" data-act="revtog" data-id="${r.id}">${r.status==='approved'?'Hide':'Publish'}</button><button class="btn danger sm" data-act="delrev" data-id="${r.id}">Delete</button></td></tr>`}).join('')||'<tr><td colspan="7">No reviews in this view.</td></tr>'}</tbody></table></div>`}
+/* ---- admin: payment reports ---- */
+function reportHtml(){const paid=S.orders.filter(o=>o.pay==='Paid'),ref=S.orders.filter(o=>o.pay==='Refunded'),pend=S.orders.filter(o=>o.pay==='Pending');
+ const wk=ds=>{const d=new Date(ds+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)};
+ const key={daily:o=>o.date,weekly:o=>wk(o.date),monthly:o=>o.date.slice(0,7),yearly:o=>o.date.slice(0,4)}[rp],today=dk(0);
+ const fmt={daily:k=>new Date(k+'T00:00:00Z').toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),weekly:k=>'Week of '+new Date(k+'T00:00:00Z').toLocaleDateString('en-US',{day:'numeric',month:'short',timeZone:'UTC'}),monthly:k=>new Date(k+'-01T00:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}),yearly:k=>k}[rp];
+ const g={};S.orders.forEach(o=>{if(o.pay==='Pending')return;const k=key(o),r=g[k]=g[k]||{n:0,sum:0,ref:0};if(o.pay==='Paid'){r.n++;r.sum+=o.total}else r.ref+=o.total});
+ const rows=Object.keys(g).sort().reverse().slice(0,rp==='daily'?14:rp==='weekly'?10:12),mx=Math.max(...rows.map(k=>g[k].sum),1);
+ const sum=f=>paid.filter(f).reduce((a,o)=>a+o.total,0),wk0=wk(today),mo=today.slice(0,7),yr=today.slice(0,4);
+ const tiles=[['Today',sum(o=>o.date===today)],['This week',sum(o=>o.date>=wk0)],['This month',sum(o=>o.date.slice(0,7)===mo)],['This year',sum(o=>o.date.slice(0,4)===yr)]];
+ const total=paid.reduce((a,o)=>a+o.total,0),rf=ref.reduce((a,o)=>a+o.total,0);
+ return `<h2>Total payment reports</h2><div class="rpk">${tiles.map(t=>`<div class="box"><div class="hint">${t[0]}</div><div style="font:600 24px var(--display)">${money(t[1])}</div></div>`).join('')}</div>
+ <div class="rpk" style="margin-top:12px"><div class="box"><div class="hint">Total payments received</div><div style="font:600 24px var(--display)">${money(total)}</div><small class="hint">${paid.length} paid orders</small></div><div class="box"><div class="hint">Refunded</div><div style="font:600 24px var(--display)">${money(rf)}</div><small class="hint">${ref.length} orders</small></div><div class="box"><div class="hint">Average order value</div><div style="font:600 24px var(--display)">${money(paid.length?total/paid.length:0)}</div><small class="hint">Refunds excluded from totals</small></div><div class="box"><div class="hint">Awaiting payment</div><div style="font:600 24px var(--display)">${money(pend.reduce((a,o)=>a+o.total,0))}</div><small class="hint">${pend.length} pending orders</small></div></div>
+ <div class="row" style="margin:16px 0 10px">${[['daily','Daily'],['weekly','Weekly'],['monthly','Monthly'],['yearly','Yearly']].map(([k,l])=>`<button class="btn ${rp===k?'':'ghost'} sm" data-act="rp" data-k="${k}">${l}</button>`).join('')}</div>
+ <div class="tbl"><table><thead><tr><th>Period</th><th>Orders paid</th><th>Payments received</th><th style="width:34%"></th><th>Refunded</th></tr></thead><tbody>${rows.map(k=>`<tr><td><b>${fmt(k)}</b></td><td>${g[k].n}</td><td>${money(g[k].sum)}</td><td><div class="rtr"><i style="width:${g[k].sum/mx*100}%"></i></div></td><td>${g[k].ref?money(g[k].ref):'-'}</td></tr>`).join('')}</tbody></table></div>`}
 /* ---------- admin ---------- */
-const nav=[['dashboard','Dashboard'],['products','Products'],['orders','Orders'],['customers','Customers'],['discounts','Discounts'],['theme','Customize theme'],['settings','Settings']];
+const nav=[['dashboard','Dashboard'],['products','Products'],['orders','Orders'],['customers','Customers'],['discounts','Discounts & coupons'],['reviews','Reviews'],['reports','Payment reports'],['theme','Customize theme'],['settings','Settings']];
 
 let range=14;
 const dk=i=>new Date(Date.now()-i*864e5).toISOString().slice(0,10);
@@ -410,15 +547,8 @@ function admView(){
  const rev=S.orders.reduce((a,o)=>a+(o.pay==='Paid'?o.total:0),0),open=S.orders.filter(o=>o.ful!=='Fulfilled').length;
  if(adm==='dashboard')return dashHtml();
  if(adm==='products'){
-  if(editing!==null){editImg=null;const p=editing===0?{id:0,title:'',dept:'men',type:'T-Shirts',price:0,compare:0,stock:0,sizes:['S','M','L'],status:'active',color:'#e0e4ea',ink:'#445',tag:''}:S.products.find(x=>x.id===editing);
-   return `<h2>${editing===0?'Add product':'Edit product'}</h2><div class="box" style="max-width:560px"><div class="fld"><label for="e-title">Title</label><input id="e-title" type="text" value="${esc(p.title)}"></div>
-   <div class="row"><div class="fld"><label for="e-dept">Department</label><select id="e-dept">${['men','women','kids'].map(d=>`<option value="${d}" ${p.dept===d?'selected':''}>${DN[d]}</option>`).join('')}</select></div><div class="fld"><label for="e-type">Category</label><select id="e-type">${['T-Shirts','Shirts','Jeans','Pants','Shorts','Skirts','Dresses','Hoodies','Jackets'].map(t=>`<option ${p.type===t?'selected':''}>${t}</option>`).join('')}</select></div></div>
-   <div class="fld"><label>Product photo</label><div class="upl"><div class="pv" id="e-pv" style="background:${p.color}">${pic(p)}</div><div><input type="file" id="e-img" accept="image/*" aria-label="Upload product photo"><div style="color:var(--mute);font-size:13px;margin-top:6px">Upload a real photo (JPG or PNG). It replaces the sample image in the store.</div>${p.img?`<button class="btn ghost sm" style="margin-top:8px" data-act="rmimg" data-id="${p.id}">Remove photo</button>`:''}</div></div></div>
-   <div class="row"><div class="fld"><label for="e-price">Price ($)</label><input id="e-price" type="number" min="0" value="${p.price}"></div><div class="fld"><label for="e-comp">Compare-at ($)</label><input id="e-comp" type="number" min="0" value="${p.compare}"></div><div class="fld"><label for="e-stock">Inventory</label><input id="e-stock" type="number" min="0" value="${p.stock}"></div></div>
-   <div class="fld"><label for="e-sizes">Sizes (comma separated)</label><input id="e-sizes" type="text" value="${p.sizes.join(', ')}"></div>
-   <div class="fld"><label for="e-status">Status</label><select id="e-status"><option value="active" ${p.status==='active'?'selected':''}>Active (visible in store)</option><option value="draft" ${p.status==='draft'?'selected':''}>Draft (hidden)</option></select></div>
-   <div class="row"><button class="btn" data-act="saveprod" data-id="${p.id}">Save product</button><button class="btn ghost" data-act="cancel">Cancel</button></div></div>`}
-  return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Products</h2><button class="btn" data-act="newprod">Add product</button></div><div class="tbl"><table><thead><tr><th></th><th>Product</th><th>Status</th><th>Inventory</th><th>Price</th><th></th></tr></thead><tbody>${S.products.map(p=>`<tr><td>${thumb(p,'thumb')}</td><td><b>${esc(p.title)}</b><div style="color:var(--mute)">${DN[p.dept]||''} · ${p.type}</div></td><td><span class="pill ${p.status==='active'?'good':''}">${p.status==='active'?'Active':'Draft'}</span></td><td>${p.stock?p.stock:'<span class="pill bad">Sold out</span>'}</td><td>${money(p.price)}</td><td class="row"><button class="btn ghost sm" data-act="editprod" data-id="${p.id}">Edit</button><button class="btn danger sm" data-act="delprod" data-id="${p.id}">Delete</button></td></tr>`).join('')}</tbody></table></div>`}
+  if(editing!==null&&ed)return editor();
+  return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Products</h2><button class="btn" data-act="newprod">Add product</button></div><div class="tbl"><table><thead><tr><th></th><th>Product</th><th>Status</th><th>Inventory</th><th>Price</th><th></th></tr></thead><tbody>${S.products.map(p=>`<tr><td>${thumb(p,'thumb')}</td><td><b>${esc(p.title)}</b><div style="color:var(--mute)">${DN[p.dept]||''} · ${p.type} · SKU ${esc(p.sku)}</div><div class="chips" style="margin-top:4px">${(p.tags||[]).slice(0,4).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></td><td><span class="pill ${p.status==='active'?'good':''}">${p.status==='active'?'Active':'Draft'}</span></td><td>${p.stock?p.stock:'<span class="pill bad">Sold out</span>'}</td><td>${money(p.price)}</td><td class="row"><button class="btn ghost sm" data-act="editprod" data-id="${p.id}">Edit</button><button class="btn danger sm" data-act="delprod" data-id="${p.id}">Delete</button></td></tr>`).join('')}</tbody></table></div>`}
  if(adm==='orders'&&ordView){const o=S.orders.find(x=>x.id===ordView);if(o){const cu=S.customers.find(c=>c.name===o.cust)||{email:'guest@example.com',city:'Surat'};
   return `<div class="row" style="margin-bottom:12px"><button class="btn ghost sm" data-act="ordback">← Orders</button><h2 style="margin:0">Order #${o.id}</h2><span class="pill ${o.pay==='Paid'?'good':o.pay==='Refunded'?'bad':'warn'}">${o.pay}</span><span class="pill ${o.ful==='Fulfilled'?'good':'warn'}">${o.ful}</span></div>
   <div class="cols"><div class="box"><h3 style="margin-bottom:8px">Items</h3>${o.items.split(', ').map(i=>`<div class="tot"><span>${esc(i)}</span></div>`).join('')}<div class="tot" style="border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><b>Total</b><b>${money(o.total)}</b></div><div class="row" style="margin-top:12px">${o.ful!=='Fulfilled'?`<button class="btn" data-act="fulfil" data-id="${o.id}">Mark as fulfilled</button>`:''}${o.pay==='Paid'?`<button class="btn danger" data-act="refund" data-id="${o.id}">Refund order</button>`:''}</div></div>
@@ -426,8 +556,10 @@ function admView(){
   <div class="box"><h3 style="margin-bottom:8px">Timeline</h3><div class="tl"><div>Order placed · ${ago(o)}</div><div>Payment ${o.pay==='Pending'?'pending':'received'}</div>${o.ful==='Fulfilled'?'<div>Shipped and fulfilled</div>':''}${o.pay==='Refunded'?'<div>Refund issued</div>':''}</div></div></div>`}}
  if(adm==='orders'){return `<h2>Orders</h2><div class="tbl"><table><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Fulfilment</th></tr></thead><tbody>${[...S.orders].reverse().slice(0,30).map(o=>`<tr><td><button class="btn ghost sm" data-act="order" data-id="${o.id}">#${o.id}</button></td><td>${ago(o)}</td><td>${esc(o.cust)}</td><td>${esc(o.items)}</td><td>${money(o.total)}</td><td><span class="pill ${o.pay==='Paid'?'good':o.pay==='Refunded'?'bad':'warn'}">${o.pay}</span></td><td>${o.ful==='Fulfilled'?'<span class="pill good">Fulfilled</span>':`<button class="btn sm" data-act="fulfil" data-id="${o.id}">Mark fulfilled</button>`}</td></tr>`).join('')}</tbody></table></div>`}
  if(adm==='customers'){return `<h2>Customers</h2><div class="tbl"><table><thead><tr><th>Name</th><th>Email</th><th>Location</th><th>Orders</th><th>Spent</th></tr></thead><tbody>${S.customers.map(c=>{const os=S.orders.filter(o=>o.cust===c.name);return `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.email)}</td><td>${esc(c.city)}</td><td>${os.length}</td><td>${money(os.reduce((a,o)=>a+o.total,0))}</td></tr>`}).join('')}</tbody></table></div>`}
- if(adm==='discounts'){return `<h2>Discount codes</h2><div class="box" style="margin-bottom:14px"><div class="row"><input type="text" id="d-code" placeholder="CODE" aria-label="Code" style="text-transform:uppercase"><input type="number" id="d-pct" min="1" max="90" value="15" aria-label="Percent off" style="width:90px"><span>% off</span><button class="btn" data-act="adddisc">Create code</button></div></div><div class="tbl"><table><thead><tr><th>Code</th><th>Discount</th><th>Used</th><th>Status</th></tr></thead><tbody>${S.discounts.map((d,i)=>`<tr><td><b>${d.code}</b></td><td>${d.pct}% off order</td><td>${d.used}</td><td><button class="btn ghost sm" data-act="togdisc" data-i="${i}">${d.active?'Active · turn off':'Off · turn on'}</button></td></tr>`).join('')}</tbody></table></div><p class="tip" style="margin-top:12px">Try it: create a code here, then apply it in the storefront cart.</p>`}
- if(adm==='settings'){const c=S.cfg;return `<h2>Settings</h2><div class="cols"><div class="box"><h3 style="margin-bottom:8px">Payments</h3>${Object.keys(c.pay).map(k=>`<div class="tot" style="align-items:center"><span>${k}</span><button class="tg" data-act="togpay" data-k="${k}" aria-pressed="${c.pay[k]}" aria-label="${k}"></button></div>`).join('')}</div><div class="box"><h3 style="margin-bottom:8px">Shipping rates</h3>${c.ship.map(r=>`<div class="tot"><span>${r[0]}</span><b>${r[1]?money(r[1]):'Free'}</b></div>`).join('')}</div><div class="box"><h3 style="margin-bottom:8px">Taxes and store</h3><div class="tot"><span>Tax</span><span>${c.tax}</span></div><div class="tot"><span>Store currency</span><span>USD</span></div><div class="tot"><span>Domain</span><span>store.drcfashion.com</span></div><div class="tot"><span>Staff accounts</span><span>2</span></div></div></div>`}
+ if(adm==='discounts')return couponsHtml();
+ if(adm==='reports')return reportHtml();
+ if(adm==='reviews')return reviewsHtml();
+ if(adm==='settings'){const c=S.cfg;return `<h2>Settings</h2><div class="cols"><div class="box"><h3 style="margin-bottom:8px">Payments</h3>${Object.keys(c.pay).map(k=>`<div class="tot" style="align-items:center"><span>${k}</span><button class="tg" data-act="togpay" data-k="${k}" aria-pressed="${c.pay[k]}" aria-label="${k}"></button></div>`).join('')}</div><div class="box"><h3 style="margin-bottom:8px">Shipping rates</h3>${c.ship.map(r=>`<div class="tot"><span>${r[0]}</span><b>${r[1]?money(r[1]):'Free'}</b></div>`).join('')}</div><div class="box"><h3 style="margin-bottom:8px">Taxes and store</h3><div class="tot"><span>Tax</span><span>${c.tax}</span></div><div class="tot"><span>Store currency</span><span>USD</span></div><div class="tot"><span>Domain</span><span>store.fashionstore.com</span></div><div class="tot"><span>Staff accounts</span><span>2</span></div></div></div>`}
  if(adm==='theme'){const s=S.settings;return `<h2>Customize theme</h2><p class="tip">In a live store these are the theme editor settings (Online Store &gt; Themes &gt; Customize). Edit and switch to the storefront to see the result.</p><div class="box" style="max-width:560px"><div class="fld"><label for="t-acc">Brand colour</label><input id="t-acc" type="color" value="${s.accent}" style="width:70px;height:38px;padding:2px"></div><div class="fld"><label for="t-ann">Announcement bar</label><input id="t-ann" type="text" value="${esc(s.announcement)}"></div><div class="fld"><label for="t-h">Banner headline</label><input id="t-h" type="text" value="${esc(s.heroTitle)}"></div><div class="fld"><label for="t-s">Banner text</label><textarea id="t-s" rows="2">${esc(s.heroSub)}</textarea></div><div class="fld"><label for="t-c">Cart style</label><select id="t-c"><option value="drawer" ${s.cartType==='drawer'?'selected':''}>Slide-out drawer</option><option value="page" ${s.cartType==='page'?'selected':''}>Cart page</option></select></div><div class="row"><button class="btn" data-act="savetheme">Save</button><button class="btn ghost" data-act="mode" data-v="store">View storefront</button></div></div>`}
 }
 /* ---------- events ---------- */
@@ -463,6 +595,47 @@ const A={
  togdisc(t){const d=S.discounts[+t.dataset.i];d.active=!d.active},
  savetheme(){S.settings={accent:$('#t-acc').value,announcement:$('#t-ann').value,heroTitle:$('#t-h').value,heroSub:$('#t-s').value,cartType:$('#t-c').value};toast('Theme saved. Open the storefront to see it.')}
 };
+Object.assign(A,{
+ newprod(){ed=blank();editing=0;editImg=null},
+ editprod(t){ed=JSON.parse(JSON.stringify(prod(+t.dataset.id)));editing=+t.dataset.id;editImg=null},
+ cancel(){editing=null;ed=null;editImg=null},
+ fmt(t){document.execCommand(t.dataset.c,false,t.dataset.v||null);return 'skip'},
+ addtag(t){syncEd();const i=$('#e-tagin'),vs=(t.dataset.v?[t.dataset.v]:(i?i.value.split(','):[])).map(s=>s.trim()).filter(Boolean);vs.forEach(v=>{if(!ed.tags.some(x=>x.toLowerCase()===v.toLowerCase()))ed.tags.push(v)})},
+ rmtag(t){syncEd();ed.tags.splice(+t.dataset.i,1)},
+ addcolor(){syncEd();ed.colors.push({n:'New colour',h:'#888888',s:'C'+(ed.colors.length+1)})},
+ rmcolor(t){syncEd();if(ed.colors.length>1)ed.colors.splice(+t.dataset.i,1);else toast('A product needs at least one colour')},
+ addrow(t){syncEd();ed[t.dataset.l].push(['',''])},
+ rmrow(t){syncEd();ed[t.dataset.l].splice(+t.dataset.i,1)},
+ chartTpl(){syncEd();ed.chart=sizeTpl(ed)},
+ rmimg(){syncEd();editImg=null;delete ed.img},
+ saveprod(){syncEd();const q=ed;if(!q.title.trim())q.title='Untitled product';
+  if(!q.sku){toast('Enter a unique SKU');return 'skip'}
+  if(S.products.some(x=>x.sku===q.sku&&x.id!==q.id)){toast('SKU '+q.sku+' is already used by another product');return 'skip'}
+  q.colors.forEach(c=>{c.s=(c.s||'').trim().toUpperCase();c.n=(c.n||'').trim()||'Colour'});
+  if(q.colors.some(c=>!c.s)||new Set(q.colors.map(c=>c.s)).size!==q.colors.length){toast('Each colour needs its own unique SKU code');return 'skip'}
+  q.fabric=q.fabric.filter(r=>r[0].trim()||r[1].trim());q.hl=q.hl.filter(r=>r[0].trim()||r[1].trim());
+  q.ink=q.colors[0].h;q.color=BACK[q.dept];if(editImg)q.img=editImg;
+  if(q.id){const r=prod(q.id);Object.keys(r).forEach(k=>{if(!(k in q))delete r[k]});Object.assign(r,q)}else{q.id=S.nextProduct++;S.products.push(q)}
+  editing=null;ed=null;editImg=null;toast('Product saved')},
+ add(t){const p=prod(+t.dataset.id),cols=p.colors||[],col=(cols.find(c=>c.n===pdp.color)||cols[0]||{n:''}).n,l=cart.find(c=>c.pid===p.id&&c.size===pdp.size&&c.color===col);if(l)l.qty++;else cart.push({pid:p.id,size:pdp.size,color:col,qty:1});if(S.settings.cartType==='drawer')drawer=true;else view={name:'cart'};toast('Added to cart')},
+ ptab(t){pdp.tab=t.dataset.t;if(t.dataset.go)setTimeout(()=>{const e=$('#ptabs');e&&e.scrollIntoView({behavior:'smooth'})},60)},
+ pcolor(t){pdp.color=t.dataset.c},
+ tagsearch(t){view={name:'search',q:t.dataset.v};window.scrollTo(0,0)},
+ postrev(t){const tx=($('#rv-text').value||'').trim();if(!tx){toast('Please write a few words');return 'skip'}S.reviews.push({id:Math.max(0,...S.reviews.map(r=>r.id))+1,pid:+t.dataset.id,name:($('#rv-name').value||'Guest').trim(),rating:+$('#rv-rate').value,text:tx,date:dk(0),status:'pending'});pdp.tab='rev';toast('Thanks! Your review will appear once the store approves it')},
+ cptag(t){syncCp();const v=t.dataset.v,i=cp.tags.indexOf(v);if(i<0)cp.tags.push(v);else cp.tags.splice(i,1)},
+ adddisc(){syncCp();const c=cp.code.trim().toUpperCase();if(!c){toast('Enter a code');return 'skip'}if(S.discounts.some(d=>d.code===c)){toast('That code already exists');return 'skip'}S.discounts.push({code:c,pct:Math.min(90,cp.pct),active:true,used:0,tags:[...cp.tags],auto:cp.auto&&cp.tags.length>0});toast('Coupon '+c+' created'+(cp.auto&&cp.tags.length?' and applied to tagged products':''));cp={code:'',pct:15,tags:[],auto:true}},
+ deldisc(t){const d=S.discounts[+t.dataset.i];if(disc===d)disc=null;S.discounts.splice(+t.dataset.i,1);toast('Coupon deleted')},
+ applydc(){const v=($('#dc').value||'').trim().toUpperCase(),d=S.discounts.find(x=>x.code===v&&x.active);
+  if(!d){disc=null;return toast('That code is not valid')}
+  if(d.auto&&(d.tags||[]).length){disc=null;return toast('That discount is already applied automatically to eligible products')}
+  if(!eligible(d)){disc=null;return toast('No items in your cart are eligible for this code')}
+  disc=d;toast(d.pct+'% discount applied'+((d.tags||[]).length?' to eligible items':''))},
+ rvf(t){rvf=t.dataset.k},rp(t){rp=t.dataset.k},
+ revtog(t){const r=S.reviews.find(x=>x.id===+t.dataset.id);r.status=r.status==='approved'?'hidden':'approved'},
+ delrev(t){S.reviews=S.reviews.filter(x=>x.id!==+t.dataset.id);toast('Review deleted')},
+ addrev(){const tx=($('#ar-t').value||'').trim(),nm=($('#ar-n').value||'').trim();if(!tx||!nm){toast('Enter a customer name and review text');return 'skip'}S.reviews.push({id:Math.max(0,...S.reviews.map(r=>r.id))+1,pid:+$('#ar-p').value,name:nm,rating:+$('#ar-r').value,text:tx,date:dk(0),status:'approved'});toast('Review added')}
+});
+document.addEventListener('mousedown',e=>{if(e.target.closest('[data-act=fmt]'))e.preventDefault()});
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-act]');if(!t)return;
  if(e.target.closest('[data-stop]')&&t.dataset.act==='closedrawer'&&!e.target.closest('button[data-act=closedrawer]'))return;
